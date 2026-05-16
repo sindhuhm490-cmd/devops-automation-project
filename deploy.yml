@@ -1,0 +1,17 @@
+---
+- name: Deploy Docker Application
+  hosts: localhost
+  become: no
+
+  tasks:
+    - name: Stop old container
+      docker_container:
+        name: hello-container
+        state: absent
+
+    - name: Run new container
+      docker_container:
+        name: hello-container
+        image: hello-app
+        state: started
+        restart_policy: always
